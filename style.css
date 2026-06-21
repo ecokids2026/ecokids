@@ -1,0 +1,416 @@
+/* =======================================================
+   1. VARIÁVEIS DE COR (Novo Tema Escuro Premium)
+   ======================================================= */
+:root {
+    /* Fundo liso e moderno inspirado na referência (Dark Slate/Navy) */
+    --bg-main: #0B0E14;        /* Azul/cinza muito escuro para a base */
+    --bg-card: rgba(30, 41, 59, 0.5); /* Fundo dos quadros levemente translúcido */
+    
+    /* Nova cor de texto combinando com o fundo escuro (Azul Gelo/Slate Claro) */
+    --text-main: #E2E8F0;      
+    --text-muted: #94a3b8;     /* Cinza claro para textos secundários */
+    
+    /* Cores Vibrantes Extraídas Exatamente da sua Logo */
+    --eco-green: #65d028;      /* Verde vibrante da palavra ECO */
+    --eco-blue: #1cb0f6;       /* Azul água da palavra KIDS */
+    
+    /* Efeitos de Transição e Bordas */
+    --iridescent: linear-gradient(120deg, #65d028 0%, #1cb0f6 100%);
+    --promo-color: rgba(30, 41, 59, 0.6); /* Ajustado para translúcido */
+    --border-subtle: rgba(255, 255, 255, 0.1); /* Borda branca muito suave */
+}
+
+/* =======================================================
+   2. CONFIGURAÇÕES GERAIS E RESET
+   ======================================================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #1e293b 0%, #020617 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =======================================================
+   3. BOTÕES FIXOS RESPONSIVOS (Celular e Computador)
+   ======================================================= */
+
+/* Botão Responder Formulário - Ajustado para não quebrar o layout mobile */
+.btn-formulario-fixo {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(30, 41, 59, 0.7); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 8px 14px; /* Menor no mobile por padrão */
+    text-decoration: none;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 11px; /* Legível, mas discreto no celular */
+    border-radius: 50px; 
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4); 
+    z-index: 9999;             
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+    max-width: 160px;
+    text-align: center;
+}
+
+.btn-formulario-fixo:hover {
+    background-color: rgba(30, 41, 59, 0.95); 
+    border-color: var(--text-main);
+    transform: scale(1.03);     
+}
+
+/* Botão do WhatsApp - Adaptado para dedão no mobile */
+.btn-whatsapp-fixo {
+    position: fixed;
+    bottom: 16px;       
+    right: 16px;        
+    background-color: #25D366; 
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    border-radius: 50px; 
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4); 
+    z-index: 9999;      
+    display: flex;       
+    align-items: center; 
+    gap: 8px;           
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp-fixo img {
+    width: 18px;        
+    height: 18px;       
+    object-fit: contain;
+}
+
+.btn-whatsapp-fixo:hover {
+    background-color: #128C7E; 
+    transform: scale(1.03);     
+}
+
+/* =======================================================
+   4. LAYOUT: HEADER & CABEÇALHO
+   ======================================================= */
+header {
+    padding: 70px 4% 15px 4%; /* Margem superior maior no mobile para o botão fixo não cobrir */
+    width: 100%;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-container {
+    display: flex;
+    flex-direction: column; /* Empilha elementos no celular se faltar espaço */
+    gap: 12px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.logo { 
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 45px; 
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.status-pill, .back-btn {
+    background: var(--bg-card);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    border: 1px solid var(--border-subtle);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.status-pill:hover, .back-btn:hover {
+    border-color: var(--text-main);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.promo-pill {
+    background: var(--promo-color);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main); 
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    animation: blink-pulse 2s infinite;
+}
+
+@keyframes blink-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* =======================================================
+   5. SEÇÕES PRINCIPAIS: HERO (BANNER COM VÍDEO)
+   ======================================================= */
+.hero {
+    padding: 40px 4%;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    z-index: 2;
+}
+
+.hero-text { 
+    text-align: center; 
+}
+
+h1 { 
+    font-size: 2.2rem; /* Tamanho reduzido para telas de celular não quebrarem */
+    line-height: 1.2; 
+    margin-bottom: 12px; 
+    color: var(--text-main); 
+    font-weight: 900; 
+}
+
+.glitch { color: var(--text-main); }
+.subtitle { color: var(--text-muted); font-size: 1rem; max-width: 100%; margin: 0 auto; font-weight: 400; line-height: 1.4; }
+
+.countdown-teaser { margin-top: 20px; }
+
+#timer {
+    margin-top: 8px;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+/* Moldura do Vídeo / Imagem ajustada para Mobile */
+.hero-video {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.video-frame {
+    background: var(--bg-card);
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-subtle);
+    max-width: 100%; /* Ocupa o espaço correto do celular */
+    width: 280px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.video-frame video, .video-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+    cursor: pointer;
+}
+
+.video-label {
+    text-align: center;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =======================================================
+   6. SEÇÃO LOCALIZAÇÃO E MAPA
+   ======================================================= */
+.section { padding: 30px 4%; }
+
+.location-wrapper {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.loc-text h2 { font-size: 1.4rem; margin-bottom: 5px; color: var(--text-main); }
+.loc-text p { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+.address { font-size: 0.85rem !important; color: var(--text-muted) !important; margin-top: 4px; }
+
+.map-frame { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+.map-frame iframe { width: 100% !important; height: 250px !important; }
+
+/* =======================================================
+   7. SEÇÃO DO IFRAME DO FORMULÁRIO
+   ======================================================= */
+.body-form-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.form-mobile-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 4% 15px 4%;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.form-info-card {
+    text-align: center;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.form-info-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+    color: var(--text-main);
+    font-weight: 900;
+}
+
+.form-info-card p {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.iframe-mobile-container {
+    flex: 1;
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: 1px solid var(--border-subtle);
+    -webkit-overflow-scrolling: touch;
+    height: 100%;
+    width: 100%;
+}
+
+.iframe-mobile-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* =======================================================
+   8. FOOTER (RODAPÉ)
+   ======================================================= */
+footer { 
+    padding: 30px 4%; 
+    text-align: center; 
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(2, 6, 23, 0.9);
+    margin-bottom: 60px; /* Garante que o botão fixo do wpp não cubra o texto do footer */
+}
+
+footer p { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; line-height: 1.4; }
+footer strong { color: var(--text-main); }
+
+/* =======================================================
+   9. MEDIA QUERIES (Ajustes Automáticos para Computadores/Telas Grandes)
+   ======================================================= */
+@media (min-width: 769px) {
+    header { padding: 20px 5%; }
+    .nav-container { flex-direction: row; justify-content: space-between; gap: 10px; }
+    .logo img { height: 70px; } 
+    .nav-actions { width: auto; justify-content: flex-end; gap: 10px; }
+    .promo-pill, .status-pill, .back-btn { font-size: 0.85rem; padding: 10px 20px; }
+    
+    .btn-formulario-fixo { top: 20px; left: 20px; font-size: 14px; padding: 10px 20px; max-width: none; }
+    .btn-whatsapp-fixo { bottom: 20px; right: 20px; font-size: 14px; padding: 12px 22px; gap: 10px; }
+    .btn-whatsapp-fixo img { width: 22px; height: 22px; }
+
+    .hero { padding: 60px 5% 40px 5%; min-height: 65vh; }
+    .hero-container { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+    .hero-text { text-align: left; flex: 1; }
+    h1 { font-size: 4.5rem; }
+    .subtitle { margin: 0; font-size: 1.2rem; }
+    .countdown-teaser { margin-top: 25px; }
+    #timer { font-size: 1.8rem; }
+    .hero-video { flex: 1; justify-content: flex-end; }
+    .video-frame { max-width: 310px; width: 100%; padding: 12px; border-radius: 24px; }
+    .video-frame video, .video-frame img { border-radius: 16px; }
+    .video-label { font-size: 0.8rem; margin-top: 10px; }
+    
+    .section { padding: 40px 5%; }
+    .location-wrapper { flex-direction: row; justify-content: space-between; align-items: center; padding: 40px; gap: 20px; }
+    .loc-text { flex: 1; }
+    .loc-text h2 { font-size: 1.6rem; }
+    .loc-text p { font-size: 1rem; }
+    .address { font-size: 0.9rem !important; }
+    .map-frame { flex: 1; }
+    .map-frame iframe { height: 300px !important; }
+    
+    .body-form-page { overflow: auto; height: auto; }
+    .form-mobile-wrapper { padding: 40px 20px; max-width: 800px; height: 900px; }
+    .form-info-card h2 { font-size: 1.6rem; }
+    .form-info-card p { font-size: 0.9rem; }
+    
+    footer { padding: 40px 5%; margin-bottom: 0; }
+    footer p { font-size: 0.85rem; }
+}
